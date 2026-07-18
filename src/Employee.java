@@ -65,5 +65,4 @@ public class Employee {
     public void printShortInfo(){
         System.out.println("Имя сотрудника: " + name + ", заработная плата: " + wage + "рублей");
     }
-
 }

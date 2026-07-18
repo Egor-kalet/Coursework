@@ -11,6 +11,7 @@ public class Main {
         Employee e9 = new Employee(9,"Mironov Nikita Andreevich",5,220);
         Employee e10 = new Employee(10,"Ivanov Vladislav Alexandrovich",1,410);
 
+
         EmployeeBook eb = new EmployeeBook();
         eb.EmployeeBook(e1);
         eb.EmployeeBook(e2);

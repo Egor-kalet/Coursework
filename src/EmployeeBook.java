@@ -4,7 +4,6 @@ public class EmployeeBook {
 
     Employee[] list = new Employee[10];
 
-
     public boolean EmployeeBook(Employee newEmployee) {
         if (newEmployee == null){
             return false;
