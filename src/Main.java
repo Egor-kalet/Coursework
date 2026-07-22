@@ -40,6 +40,7 @@ public class Main {
         eb.wageIsLess(230,4);
         System.out.println("/////////////////////////////////////////////////////////////////////////////////////////");
         System.out.println(eb.findEmployee(e3));
+        System.out.println(eb.findEmployee(e11));
         System.out.println("/////////////////////////////////////////////////////////////////////////////////////////");
         eb.findEmploeeId(6);
     }
