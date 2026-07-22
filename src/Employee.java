@@ -2,18 +2,19 @@ import java.util.Objects;
 
 public class Employee {
 
-    public Employee(int id,String name, int dept, int wage){
-        this.id = id;
-        this.name = name;
-        this.dept = dept;
-        this.wage = wage;
-    }
-
-
     private int id;
     private String name;
     private int dept;
     private int wage;
+
+    private static int idCount = 1;
+
+    public Employee(String name, int dept, int wage){
+        this.id = idCount++;
+        this.name = name;
+        this.dept = dept;
+        this.wage = wage;
+    }
 
     public int getId(){
         return id;
@@ -29,13 +30,6 @@ public class Employee {
     }
 
 
-
-    public void setId(int id){
-         this.id = id;
-    }
-    public void setName(String name){
-        this.name = name;
-    }
     public void setDept(int dept){
         this.dept = dept;
     }

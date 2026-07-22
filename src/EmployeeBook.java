@@ -2,9 +2,9 @@ import static java.lang.String.format;
 
 public class EmployeeBook {
 
-    Employee[] list = new Employee[10];
+    private Employee[] list = new Employee[10];
 
-    public boolean EmployeeBook(Employee newEmployee) {
+    public boolean addEmployee(Employee newEmployee) {
         if (newEmployee == null){
             return false;
         }
@@ -82,13 +82,14 @@ public class EmployeeBook {
 
     public void wageIsMore(int dept, int sum){
         for (int i = 0; i < list.length; i++){
-            if (dept != list[i].getDept()){
-                continue;
-            }
-            else if (sum < list[i].getWage()){
-                System.out.print("Индивидуальный номер: " + list[i].getId() + ", ");
-                list[i].printShortInfo();
-                break;
+            if (list[i] != null) {
+                if (dept != list[i].getDept()) {
+                    continue;
+                } else if (sum < list[i].getWage()) {
+                    System.out.print("Индивидуальный номер: " + list[i].getId() + ", ");
+                    list[i].printShortInfo();
+                    break;
+                }
             }
         }
     }
@@ -97,39 +98,41 @@ public class EmployeeBook {
         int count = 0;
         int i = 0;
         while (i < list.length){
-            if (list[i].getWage() < wage){
-                if (count <= employeeNumber - 1){
-                System.out.println(list[i].toString());
-                count++;
-                i++;
+            if (list[i] != null) {
+                if (list[i].getWage() < wage) {
+                    if (count <= employeeNumber - 1) {
+                        System.out.println(list[i].toString());
+                        count++;
+                        i++;
+                    } else break;
+                } else {
+                    i++;
                 }
-                else break;
-            }
-            else {
-                i++;
             }
         }
         System.out.println(count);
     }
 
-    public boolean equals(Employee employee){
-        for (Employee element: list){
-            if (employee != null){
-                element.equals(employee);{
+    public boolean findEmployee(Employee employee){
+        for (int i = 0; i < list.length; i++){
+            if (list[i] != null){
+                if (employee.getWage() == list[i].getWage()){
                     return true;
                 }
+
             }
         }
         return false;
     }
 
-    public void findEmploeeId(int id){
+    public Employee findEmploeeId(int id){
         for (Employee element: list) {
             if (id == element.getId()){
                 System.out.println(element.toString());
-                break;
+                return element;
             }
         }
+        return null;
     }
 }
 
