@@ -48,7 +48,7 @@ public class Employee {
 
         Employee employee = (Employee) o;
 
-        return wage == employee.wage && Objects.equals(wage,employee.wage);
+        return wage == employee.wage;
     }
 
     @Override
